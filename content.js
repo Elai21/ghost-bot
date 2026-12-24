@@ -174,9 +174,22 @@ window.SITE = {
     "url": ""
   },
   "team": {
-    "show": true,
+    "show": false,
     "title": "The team",
-    "members": []
+    "members": [
+      {
+        "name": "Ariyan",
+        "role": "Co-founder",
+        "text": "Researcher and senior developer.",
+        "photo": "",
+        "links": [
+          {
+            "label": "Discord ",
+            "url": "https://discord.com/users/1459839451713765409"
+          }
+        ]
+      }
+    ]
   },
   "achievements": {
     "show": true,
