@@ -35,7 +35,7 @@ window.SITE = {
         "buttons": [
           {
             "label": "Add to Discord",
-            "url": "https://discord.com/oauth2/authorize?client_id=1347983341474807859&permissions=2252109390539984&integration_type=0&scope=bot+applications.commands"
+            "url": "https://discord.com/oauth2/authorize?client_id=1347983341474807859&scope=bot+applications.commands&permissions=2252109390539984"
           },
           {
             "label": "Support server",
