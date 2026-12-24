@@ -171,7 +171,7 @@ window.SITE = {
     "emoji": "ghost_dance.webp",
     "text": "Our own Discord server. No tickets, no work, just good company.",
     "button": "Join Bund Gang",
-    "url": ""
+    "url": "https://discord.gg/fah9vqGaqk"
   },
   "team": {
     "show": true,
