@@ -15,7 +15,7 @@ window.SITE = {
     "bot": "ghost"
   },
   "projects": {
-    "title": "Built by Pride",
+    "title": "Built by Pride & Ariyan ",
     "text": "Tap a card to see what it does. You can try every feature right here, no server needed.",
     "showNext": true,
     "nextTitle": "Next project",
