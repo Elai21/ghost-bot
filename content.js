@@ -165,7 +165,7 @@ window.SITE = {
     ]
   },
   "community": {
-    "show": true,
+    "show": false,
     "title": "Where we chill",
     "name": "BUND GANG",
     "emoji": "ghost_dance.webp",
