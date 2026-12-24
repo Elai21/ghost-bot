@@ -174,14 +174,14 @@ window.SITE = {
     "url": ""
   },
   "team": {
-    "show": false,
+    "show": true,
     "title": "The team",
     "members": [
       {
         "name": "Ariyan",
         "role": "Co-founder",
         "text": "Researcher and senior developer.",
-        "photo": "",
+        "photo": "img-490cb63be655.webp",
         "links": [
           {
             "label": "Discord ",
