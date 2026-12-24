@@ -1,0 +1,31 @@
+Ghost
+Copyright (c) 2026 Pride (pride.21 on Discord), the maker of Ghost. All rights reserved.
+
+Ghost is not open source. The code of the bot, its dashboard, its owner panel and its website, together with their texts,
+page designs, logo, ghost pictures and animated emojis, belongs to its maker.
+
+YOU MAY
+- add the bot to your Discord servers and use it there
+- look at the public website and link to it
+
+YOU MAY NOT, unless the maker agreed in writing
+- copy, change, publish, sell, rent out or host the code, or a part of it
+- take over its texts, page designs, logo, pictures or emojis
+- rebuild Ghost from its code or its pages, by hand or with an AI tool
+- give its code, pages or pictures to an AI tool to make a copy or a look-alike, or use them to train an AI
+- pretend that Ghost, or a copy of it, is yours or comes from its maker
+
+Whoever got a copy of these files by accident has no right to use them. Please delete them.
+
+Rights that the law gives everybody stay untouched. Without this permission no other rights are given.
+
+Ghost is provided as it is, without any warranty.
+
+Questions, permission, or you saw a copy: https://discord.gg/TphpV6QqKa
+
+
+PARTS MADE BY OTHERS (they keep their own licenses, nothing above changes those)
+- three.js, inside ghost3d.js: MIT License, (c) 2010-2025 three.js authors. See three-license.txt
+- Anybody: SIL Open Font License 1.1, (c) 2020 The Anybody Project Authors. See fonts-license.txt
+- Instrument Sans: SIL Open Font License 1.1, (c) 2022 The Instrument Sans Project Authors. See fonts-license.txt
+- YouTube, Discord, Twitch and the other names and logos belong to their owners.

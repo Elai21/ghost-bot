@@ -1,2 +1,39 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ghost</title><style>body{margin:0;background:#0f1116;color:#e6e8ee;font:17px/1.65 system-ui,sans-serif}main{max-width:760px;margin:auto;padding:40px 20px 70px}h1{font-size:34px;line-height:1.15;margin:0 0 6px}h2{font-size:21px;margin:34px 0 8px;color:#ff5a70}a{color:#ff8494}small,.d{color:#a2a8b6}li{margin:6px 0}nav{margin:0 0 28px}nav a{margin-right:16px}</style></head><body><main><nav><a href="index.html">Ghost</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a></nav><h1>Ghost</h1><p class="d">YouTube alerts, tickets, welcome cards and role panels for Discord.</p><p>Everything is set up in a private dashboard. Type <b>/dashboard</b> in your server to open it.</p><h2>Contact</h2><p>Support server: <a href="https://discord.gg/TphpV6QqKa">https://discord.gg/TphpV6QqKa</a><br>Email: <a href="mailto:souvik6669@gmail.com">souvik6669@gmail.com</a></p></main></body></html>
+<!-- Ghost (c) 2026 Pride (pride.21). All rights reserved. No copies, no clones, no AI training: see LICENSE.txt -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="index, follow, noai, noimageai"><meta name="copyright" content="© 2026 Pride. All rights reserved.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https:; connect-src 'self' https://discord.com https://api.lanyard.rest https://raw.githubusercontent.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ghost, the Discord bot by Pride</title>
+<meta name="description" content="Ghost tells your Discord server about new YouTube videos, runs your tickets and welcomes every member. Try it in your browser, then add it.">
+<meta name="theme-color" content="#e5172b">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Ghost, the Discord bot by Pride">
+<meta property="og:description" content="Ghost tells your Discord server about new YouTube videos, runs your tickets and welcomes every member. Try it in your browser, then add it.">
+<meta property="og:url" content="https://elai21.github.io/ghost-bot/">
+<meta property="og:image" content="https://elai21.github.io/ghost-bot/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="preload" href="anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-world="red">
+<canvas id="gl" aria-hidden="true"></canvas>
+<a class="skip" href="#projects">Skip to the projects</a>
+<header class="top"><a class="brand" href="#top"></a><nav aria-label="Main"></nav><a class="btn small top-add" target="_blank" rel="noopener"></a></header>
+<main></main>
+<dialog id="detail" aria-label="Project details"></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+<noscript><div class="noscript"><h1>Ghost</h1><p>A Discord bot that announces YouTube videos, runs tickets and welcomes members. This page needs JavaScript for its animations.</p><p><a href="https://discord.com/oauth2/authorize?client_id=1347983341474807859&amp;permissions=2252109390539984&amp;integration_type=0&amp;scope=bot+applications.commands">Add Ghost to Discord</a>, <a href="https://discord.gg/TphpV6QqKa">Support server</a>, <a href="privacy.html">Privacy policy</a>, <a href="terms.html">Terms of service</a></p></div></noscript>
+<script src="content.js"></script>
+<script src="led.js"></script>
+<script src="ghost3d.js"></script>
+<script src="demos.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
