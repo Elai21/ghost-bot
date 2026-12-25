@@ -18,9 +18,10 @@
   const GATES = { youtube: "youtube", more: "more", tickets: "tickets", welcome: "welcome", roles: "roles", messages: "message" };
   const gate = (p, f) => (p.live && (f.gate || GATES[f.id])) || "";
   const isOn = (p, f) => { const g = gate(p, f), n = live.now; return g === "more" ? !!(n && n.sources && n.sources.length && !(n.off || []).includes(g)) : !(g && n && (n.off || []).includes(g)); };
-  const feats = (p) => (p.features || []).filter((f) => isOn(p, f));
-  const extra = (p, f) => { const g = gate(p, f), n = live.now || {}; return { points: g === "more" ? [(n.sources || []).join(", "), ...(f.points || [])] : f.points || [], premium: !!g && (n.premium || []).includes(g) }; };
-  const switches = () => { const n = live.now || {}; return JSON.stringify([n.off, n.premium, n.sources]); };
+  const premFeat = (n) => ({ id: "premium", emoji: "ghost_king.webp", name: "Premium", short: "Unlock higher limits and extra features for your server.", text: "Ghost works free out of the box. Upgrade to Premium in /dashboard to unlock everything currently enabled:", points: (n.shop_perks && n.shop_perks.length) ? n.shop_perks : ["Higher limits and extra customization unlocked in /dashboard"], led: "rocket", demo: "" });
+  const feats = (p) => { const list = (p.features || []).filter((f) => isOn(p, f)), n = live.now || {}; if (p.live && n.shop && !list.some((f) => f.id === "premium")) list.push(premFeat(n)); return list; };
+  const extra = (p, f) => { const g = gate(p, f), n = live.now || {}; const srcPts = (n.source_info && n.source_info.length) ? n.source_info : ((n.sources && n.sources.length) ? [n.sources.join(", ")] : []); return { points: g === "more" ? [...srcPts, ...(f.points || [])] : f.points || [], premium: !!g && (n.premium || []).includes(g) }; };
+  const switches = () => { const n = live.now || {}; return JSON.stringify([n.off, n.premium, n.sources, n.source_info, !!n.shop, n.shop_perks]); };
 
   /* ---------- the page ---------- */
   function render() {
@@ -103,7 +104,8 @@
     try { const r = await fetch(u + "?t=" + Math.floor(Date.now() / 6e4), { cache: "no-store" }); if (!r.ok) return; const j = await r.json(); if (Number.isFinite(j.servers) && Number.isFinite(j.at)) { take(j); } } catch {}
   }
   function take(j) {
-    for (const k of ["off", "premium", "sources"]) j[k] = Array.isArray(j[k]) ? j[k].filter((x) => typeof x === "string").slice(0, 30) : [];
+    for (const k of ["off", "premium", "sources", "source_info", "shop_perks"]) j[k] = Array.isArray(j[k]) ? j[k].filter((x) => typeof x === "string").slice(0, 30) : [];
+    j.shop = !!j.shop;
     live.now = j; try { if (!PREVIEW) localStorage.setItem("ghost-live", JSON.stringify(j)); } catch {}
     if (switches() !== render.with) { const y = scrollY; W.shown = true; openId = ""; render(); size(true); scrollTo(0, y); if (dlg.open) route(); } else showNumbers();
   }

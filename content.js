@@ -199,7 +199,8 @@ window.SITE = {
         "emoji": "ghost_rocket.webp",
         "big": "61",
         "title": "versions of Ghost",
-        "text": "From a first test to a full bot."
+        "text": "From a first test to a full bot.",
+        "live": "version"
       },
       {
         "emoji": "ghost_love.webp",
