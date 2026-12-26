@@ -208,6 +208,19 @@ window.SITE = {
             "url": "https://discord.com/users/1459839451713765409"
           }
         ]
+      },
+      {
+        "name": "Raiyan",
+        "role": "Partner ",
+        "username": "noobman5550",
+        "text": "Invester & Sales Executive",
+        "photo": "img-58b1da061036.webp",
+        "links": [
+          {
+            "label": "Discord",
+            "url": "https://discord.com/users/758055711505776741"
+          }
+        ]
       }
     ]
   },
