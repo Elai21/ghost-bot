@@ -194,7 +194,7 @@ window.SITE = {
   },
   "coowners": {
     "show": true,
-    "title": "Co-Owners",
+    "title": "Team",
     "items": [
       {
         "name": "Ariyan",
