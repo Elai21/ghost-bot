@@ -8,6 +8,18 @@ window.SITE = {
     "stats": "https://raw.githubusercontent.com/Elai21/ghost-bot/live/stats.json",
     "v": 2
   },
+  "nav": {
+    "projects": "Projects",
+    "partners": "Partners",
+    "vote": "Vote",
+    "contact": "Contact"
+  },
+  "ui": {
+    "tryIt": "Try it",
+    "readMore": "Read more",
+    "open": "Open",
+    "copyUser": "Copy username"
+  },
   "hero": {
     "word": "GHOST",
     "hello": "HI!",
@@ -142,6 +154,22 @@ window.SITE = {
     "text": "A vote is free and takes ten seconds. Every vote helps another server find Ghost.",
     "items": []
   },
+  "partnerships": {
+    "show": false,
+    "title": "Partnerships",
+    "text": "Official servers and creators partnered with Ghost. Manage every partner directly from the Owner Panel.",
+    "items": [
+      {
+        "name": "BUND GANG HQ",
+        "badge": "Flagship Partner",
+        "members": "Community Hub",
+        "text": "Home community of Ghost with live updates, custom events, and creator collaborations.",
+        "button": "Join server",
+        "url": "https://discord.gg/TphpV6QqKa",
+        "logo": "ghost_king.webp"
+      }
+    ]
+  },
   "maker": {
     "show": true,
     "title": "Who makes this",
@@ -164,6 +192,25 @@ window.SITE = {
       }
     ]
   },
+  "coowners": {
+    "show": true,
+    "title": "Co-Owners",
+    "items": [
+      {
+        "name": "Ariyan",
+        "role": "Co-Owner",
+        "username": "robo_bund",
+        "text": "Researcher & Developer",
+        "photo": "img-490cb63be655.webp",
+        "links": [
+          {
+            "label": "Discord",
+            "url": "https://discord.com/users/1459839451713765409"
+          }
+        ]
+      }
+    ]
+  },
   "community": {
     "show": true,
     "title": "Where we chill",
@@ -174,22 +221,9 @@ window.SITE = {
     "url": "https://discord.gg/fah9vqGaqk"
   },
   "team": {
-    "show": true,
+    "show": false,
     "title": "The team",
-    "members": [
-      {
-        "name": "Ariyan",
-        "role": "Co-founder",
-        "text": "Researcher and senior developer.",
-        "photo": "img-490cb63be655.webp",
-        "links": [
-          {
-            "label": "Discord ",
-            "url": "https://discord.com/users/1459839451713765409"
-          }
-        ]
-      }
-    ]
+    "members": []
   },
   "achievements": {
     "show": true,
@@ -206,7 +240,9 @@ window.SITE = {
         "emoji": "ghost_love.webp",
         "big": "226",
         "title": "animated emojis",
-        "text": "Drawn just for Ghost."
+        "text": "Drawn just for Ghost.",
+        "live": "emojis",
+        "suffix": "+"
       },
       {
         "emoji": "ghost_win.webp",

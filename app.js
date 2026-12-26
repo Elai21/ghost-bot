@@ -32,7 +32,7 @@
     const root = document.documentElement.style; root.setProperty("--red", color); root.setProperty("--on-red", lum > .3 ? "#10131b" : "#fff"); root.setProperty("--led", LED.color);
     document.title = d.site.title || d.site.name; $(".brand").textContent = d.site.name; $('meta[name="theme-color"]').content = color;
     const showMaker = d.maker.show !== false, add = (star.buttons || [])[0];
-    $(".top nav").replaceChildren(...[["#projects", "Projects"], voting(d).length && ["#vote", "Vote"], showMaker && ["#maker", d.maker.name], ["#add", "Contact"]].filter(Boolean).map(([u, t]) => h("a", { href: u }, t)));
+    const nv = d.nav || {}, ui = d.ui || {}, showPart = d.partnerships && d.partnerships.show !== false && (d.partnerships.items || []).length; $(".top nav").replaceChildren(...[["#projects", nv.projects || "Projects"], showPart && ["#partners", nv.partners || "Partners"], voting(d).length && ["#vote", nv.vote || "Vote"], showMaker && ["#maker", d.maker.name], ["#add", nv.contact || "Contact"]].filter(Boolean).map(([u, t]) => h("a", { href: u }, t)));
     const ta = $(".top-add"); ta.hidden = !add; if (add) { ta.href = url(add.url); ta.textContent = add.label; }
 
     steps = feats(star).filter((f) => f.name);
@@ -45,15 +45,16 @@
           h("button", { class: "poke", type: "button", "aria-label": "Poke the ghost" }),
           h("div", { class: "hero-copy" }, h("p", {}, d.hero.text), h("div", { class: "row" }, (star.buttons || []).slice(0, 2).map((b, i) => link(b, "btn " + (i ? "line" : "white"))))))),
       steps.length ? h("section", { class: "wall", id: "features", style: `height:${steps.length * 92 + 190}vh; --n: ${steps.length}` },
-        h("div", { class: "pin" }, steps.map((f, i) => h("article", { class: "step" }, h("h2", {}, f.name), h("p", {}, f.short || f.text), h("button", { class: "btn white", type: "button", onclick: () => open(star.id, f.id) }, f.demo ? "Try it" : "Read more"))),
+        h("div", { class: "pin" }, steps.map((f, i) => h("article", { class: "step" }, h("h2", {}, f.name), h("p", {}, f.short || f.text), h("button", { class: "btn white", type: "button", onclick: () => open(star.id, f.id) }, f.demo ? (ui.tryIt || "Try it") : (ui.readMore || "Read more")))),
           h("div", { class: "jump" }, steps.map((f, i) => h("button", { type: "button", "aria-label": f.name, onclick: () => jump(i) }, h("i", {})))))) : null,
       h("section", { class: "light", id: "projects" }, h("div", { class: "in" }, h("h2", {}, d.projects.title), d.projects.text && h("p", { class: "lead" }, d.projects.text),
         h("div", { class: "grid" }, items.map((p, i) => card(p, i === 0)), d.projects.showNext !== false && h("div", { class: "next" }, h("div", { class: "visor" }, screen("battery", 60, 44)), h("div", {}, h("h3", {}, d.projects.nextTitle), h("p", {}, d.projects.nextText)))))),
       voting(d).length ? h("section", { class: "light", id: "vote" }, h("div", { class: "in" }, h("h2", { class: "subhead" }, d.lists.title), h("p", { class: "lead" }, d.lists.text), h("div", { class: "votes" }, voting(d).map((x) => h("article", {}, h("div", {}, h("h3", {}, x.name), x.note && h("p", {}, x.note)), h("div", { class: "row" }, x.vote && link({ label: "Vote", url: x.vote }, "btn red"), x.url && link({ label: "See the page", url: x.url }, "btn line"))))))) : null,
-      showMaker ? maker(d.maker) : null,
+      showPart ? partnerships(d.partnerships) : null,
+      showMaker ? maker(d.maker, d.coowners) : null,
       d.team.show !== false && (d.team.members || []).length ? h("section", { class: "light", id: "team" }, h("div", { class: "in" }, h("h2", { class: "subhead" }, d.team.title), h("div", { class: "people" }, d.team.members.map(person)))) : null,
       d.community && d.community.show !== false && d.community.name ? h("section", { class: "light", id: "community" }, h("div", { class: "in hang" }, h("div", { class: "visor" }, screen("wave:" + d.community.name, Math.max(48, LED.width(d.community.name) + 9), 19)), h("div", {}, emo(d.community.emoji, "emo big"), h("h2", { class: "subhead" }, d.community.title), h("p", { class: "lead" }, d.community.text), h("p", { class: "count", id: "count" }), h("div", { class: "row" }, link({ label: d.community.button || "Join", url: d.community.url }, "btn red"))))) : null,
-      d.achievements.show !== false && (d.achievements.items || []).length ? h("section", { class: "light", id: "wins" }, h("div", { class: "in" }, h("h2", { class: "subhead" }, d.achievements.title), h("div", { class: "wins" }, d.achievements.items.map((a) => { const big = String(a.big || "").slice(0, 7), w = LED.width(big, 2); return h("article", { class: "win" }, h("div", { class: "visor", "data-live": a.live || null }, screen("text:" + big, Math.max(48, w + 6), 24)), h("h3", {}, emo(a.emoji), h("span", {}, a.title)), h("p", {}, a.text)); })))) : null,
+      d.achievements.show !== false && (d.achievements.items || []).length ? h("section", { class: "light", id: "wins" }, h("div", { class: "in" }, h("h2", { class: "subhead" }, d.achievements.title), h("div", { class: "wins" }, d.achievements.items.map((a) => { const big = String(a.big || "").slice(0, 7), w = LED.width(big, 2); return h("article", { class: "win" }, h("div", { class: "visor", "data-live": a.live || null, "data-suffix": a.suffix || "" }, screen("text:" + big, Math.max(48, w + 6), 24)), h("h3", {}, emo(a.emoji), h("span", {}, a.title)), h("p", {}, a.text), a.live ? h("div", { class: "win-live-tag" }, "Live") : null); })))) : null,
       h("section", { class: "finish", id: "add" }, hem(), h("div", { class: "in" }, h("div", {}, h("h2", {}, d.finish.title), h("p", {}, d.finish.text), h("div", { class: "row" }, (star.buttons || []).slice(0, 2).map((b, i) => link(b, "btn " + (i ? "line" : "white"))))), h("div", { class: "spot", "data-spot": "end" })),
         h("footer", { class: "foot" }, (d.finish.links || []).map((l) => link(l, "")), h("a", { href: "LICENSE.txt" }, "© " + new Date().getFullYear() + " " + (d.maker.name || d.site.name) + ". All rights reserved.")))].filter(Boolean));
     word.length && fit(); $$(".card").forEach(tilt); bindPoke(); leds = $$(".led canvas"); presence(d.maker); crowd(d.community); showNumbers(); numbers(); clearInterval(numbers.t); numbers.t = setInterval(() => document.hidden || numbers(), 60000); flatten(); if (reduce.matches) flatWall();
@@ -70,12 +71,33 @@
     const img = pic(p.image);
     return h("button", { class: "card" + (first ? " first" : ""), type: "button", "data-id": p.id, onclick: () => open(p.id) },
       h("div", { class: "visor", style: img ? "padding:0" : null }, img ? h("img", { class: "shot", src: img, alt: "", loading: "lazy" }) : screen(p.led || "bubble")),
-      h("div", { class: "text" }, h("div", { class: "who" }, p.logo && h("img", { src: pic(p.logo), alt: "" }), h("div", {}, h("h3", {}, p.name), h("div", { class: "kind", "data-live": p.live ? "status" : null, "data-p": p.id }, [p.type, p.status].filter(Boolean).join(", ")))), h("p", { class: "tag" }, p.tagline), h("span", { class: "btn red small open" }, "Open")));
+      h("div", { class: "text" }, h("div", { class: "who" }, p.logo && h("img", { src: pic(p.logo), alt: "" }), h("div", {}, h("h3", {}, p.name), h("div", { class: "kind", "data-live": p.live ? "status" : null, "data-p": p.id }, [p.type, p.status].filter(Boolean).join(", ")))), h("p", { class: "tag" }, p.tagline), h("span", { class: "btn red small open" }, (data.ui && data.ui.open) || "Open")));
   }
-  function maker(m) {
+  function partnerships(pt) {
+    return h("section", { class: "light", id: "partners" }, h("div", { class: "in" },
+      h("h2", { class: "subhead" }, pt.title || "Partnerships"),
+      pt.text && h("p", { class: "lead" }, pt.text),
+      h("div", { class: "partners-grid" }, (pt.items || []).map((x) => h("article", { class: "partner-card" },
+        h("div", { class: "partner-head" },
+          h("div", { class: "partner-mark" }, pic(x.logo) ? h("img", { src: pic(x.logo), alt: "" }) : (x.name || "P").slice(0, 2).toUpperCase()),
+          h("div", {}, x.badge && h("span", { class: "partner-badge" }, x.badge), h("h3", {}, x.name), x.members && h("div", { class: "partner-meta" }, x.members))
+        ),
+        x.text && h("p", {}, x.text),
+        x.url && h("div", { class: "row" }, link({ label: x.button || "Visit partner", url: x.url }, "btn red small"))
+      )))));
+  }
+  function maker(m, co) {
+    const showCo = co && co.show !== false && (co.items || []).length;
     return h("section", { class: "light", id: "maker" }, h("div", { class: "in maker" }, h("div", {}, h("h2", { class: "subhead" }, m.title), h("div", { class: "id" },
       h("div", { class: "face" }, h("div", { class: "avatar" }, h("img", { id: "me", src: pic(m.photo) || (m.github ? `https://github.com/${encodeURIComponent(m.github)}.png?size=208` : "icon.png"), alt: m.name, onerror: (e) => { if (!e.target.dataset.x) { e.target.dataset.x = 1; e.target.src = "icon.png"; } } }), h("i", { id: "dot", hidden: true })), h("div", {}, h("h3", {}, m.name), h("div", { class: "role" }, m.role), h("div", { class: "now", id: "now" }))),
-      h("p", { class: "bio" }, m.text), h("div", { class: "row" }, (m.links || []).map((l, i) => link(l, "btn small " + (i ? "line" : "red"))), m.username && h("button", { class: "btn small line", type: "button", onclick: () => copy(m.username) }, "Copy username")))), h("div", { class: "spot", "data-spot": "maker" })));
+      h("p", { class: "bio" }, m.text), h("div", { class: "row" }, (m.links || []).map((l, i) => link(l, "btn small " + (i ? "line" : "red"))), m.username && h("button", { class: "btn small line", type: "button", onclick: () => copy(m.username) }, (data.ui && data.ui.copyUser) || "Copy username"))),
+      showCo ? h("div", { class: "coowners-wrap" }, h("h4", {}, co.title || "Co-Owners"), h("div", { class: "coowners-grid" }, co.items.map((c) => h("article", { class: "coowner-card" },
+        h("div", { class: "face" }, pic(c.photo) ? h("div", { class: "avatar" }, h("img", { src: pic(c.photo), alt: c.name })) : h("div", { class: "blank-av", "aria-hidden": "true" }, (c.name || "C")[0].toUpperCase()),
+          h("div", {}, h("h3", {}, c.name), h("div", { class: "role" }, c.role))),
+        c.text && h("p", { class: "bio" }, c.text),
+        h("div", { class: "row" }, (c.links || []).map((l, i) => link(l, "btn small " + (i ? "line" : "red"))), c.username && h("button", { class: "btn small line", type: "button", onclick: () => copy(c.username) }, (data.ui && data.ui.copyUser) || "Copy username"))
+      )))) : null
+    ), h("div", { class: "spot", "data-spot": "maker" })));
   }
   const person = (m) => h("article", { class: "person" }, pic(m.photo) ? h("img", { src: pic(m.photo), alt: "", loading: "lazy" }) : h("div", { class: "blank", "aria-hidden": "true" }, (m.name || "?")[0]), h("div", {}, h("h3", {}, m.name), h("p", {}, m.role), m.text && h("p", {}, m.text), (m.links || []).map((l) => link(l, ""))));
   async function copy(t) { try { await navigator.clipboard.writeText(t); toast("Copied: " + t); } catch { toast(t); } }
@@ -112,7 +134,7 @@
   function showNumbers() {
     const n = live.now; if (!n) return; const fresh = Date.now() / 1000 - n.at < 5400;
     $$("[data-live]").forEach((e) => { const k = e.dataset.live; if (k === "status") { const p = data.projects.items.find((x) => x.id === e.dataset.p); if (p && fresh) { e.textContent = [p.type, "online now"].filter(Boolean).join(", "); e.classList.add("up"); } return; }
-      const v = n[k]; if (!Number.isFinite(v)) return; const c = $("canvas", e), t = "text:" + nice(v); if (c && c._art !== t) { c._art = t; dirty = true; } });
+      const v = n[k]; if (!Number.isFinite(v)) return; const suf = e.dataset.suffix || ""; const c = $("canvas", e), s = nice(v) + suf, t = "text:" + s; if (c && c._art !== t) { const w = Math.max(48, LED.width(s, 2) + 6); if (c.width < w) { c.width = w; if (c.parentElement) c.parentElement.style.setProperty("--c", w); } c._art = t; dirty = true; } });
   }
 
   /* ---------- an opened project ---------- */
