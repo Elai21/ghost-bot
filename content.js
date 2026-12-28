@@ -152,7 +152,22 @@ window.SITE = {
     "show": true,
     "title": "Vote for Ghost",
     "text": "A vote is free and takes ten seconds. Every vote helps another server find Ghost.",
-    "items": []
+    "items": [
+      {
+        "name": "BotBoard",
+        "url": "https://www.botboard.gg/bots/ghost-7859",
+        "vote": "",
+        "note": "Free vote — helps more servers find Ghost",
+        "show": true
+      },
+      {
+        "name": "Top.gg",
+        "url": "https://top.gg/bot/1347983341474807859",
+        "vote": "https://top.gg/bot/1347983341474807859/vote",
+        "note": "One vote every 12 hours",
+        "show": false
+      }
+    ]
   },
   "partnerships": {
     "show": false,
